@@ -6,10 +6,10 @@
 }:
 stdenv.mkDerivation {
   pname = "adguardvpn-cli";
-  version = "1.9.0-nightly.1";
+  version = "1.9.3-nightly.5";
   src = fetchurl {
-    url = "https://github.com/AdguardTeam/AdGuardVPNCLI/releases/download/v1.9.0-nightly.1/adguardvpn-cli-1.9.0-nightly.1-linux-x86_64.tar.gz";
-    sha256 = "9Gb83P8g1DGQWyzMLXonsC41nsBzGf7Vh1g1X1lTziA=";
+    url = "https://github.com/AdguardTeam/AdGuardVPNCLI/releases/download/v1.9.3-nightly.5/adguardvpn-cli-1.9.3-nightly.5-linux-x86_64.tar.gz";
+    sha256 = "y3rbDukbe2C6KEelT9bg1YfNcTU9LuXDt7gYWnsb0Qw=";
   };
   phases = ["unpackPhase" "installPhase"];
   nativeBuildInputs = [

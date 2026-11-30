@@ -21,5 +21,7 @@
       };
       ports = [22];
     };
+
+    gnome.gnome-keyring.enable = true;
   };
 }

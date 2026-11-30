@@ -20,5 +20,6 @@
       nbsp = "+";
     };
     scrolloff = 5;
+    clipboard = "unnamedplus";
   };
 }

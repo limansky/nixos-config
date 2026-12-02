@@ -1,4 +1,4 @@
-{pkgs,...}: {
+{ pkgs, ... }: {
   imports = [
     ./opts.nix
     ./ui.nix

@@ -2,7 +2,8 @@
   pkgs,
   dotfiles,
   ...
-}: {
+}:
+{
   xdg.configFile = {
     wezterm.source = "${dotfiles}/.config/wezterm";
   };

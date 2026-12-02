@@ -1,5 +1,5 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   home.packages = with pkgs; [
-    (callPackage ../software/adguard.nix {})
+    (callPackage ../software/adguard.nix { })
   ];
 }

@@ -1,9 +1,9 @@
-{pkgs, ...}: {
+{ pkgs, ... }: {
   services = {
     postgresql = {
       enable = true;
       enableTCPIP = true;
-      ensureDatabases = ["test"];
+      ensureDatabases = [ "test" ];
       authentication = pkgs.lib.mkOverride 10 ''
         #type database  DBuser  auth-method
         local all       all     trust
@@ -16,10 +16,10 @@
       enable = true;
       settings = {
         PermitRootLogin = "no"; # Prevent root from SSH login
-        PasswordAuthentication = true; #Users can SSH using kb and password
+        PasswordAuthentication = true; # Users can SSH using kb and password
         KbdInteractiveAuthentication = true;
       };
-      ports = [22];
+      ports = [ 22 ];
     };
 
     gnome.gnome-keyring.enable = true;

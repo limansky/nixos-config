@@ -1,4 +1,4 @@
-{nixvim,...}:{
+{ nixvim, ... }: {
   programs.nixvim.opts = {
     autowrite = true;
     expandtab = true;

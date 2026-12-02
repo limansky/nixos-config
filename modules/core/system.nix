@@ -1,4 +1,4 @@
-{host, ...}: {
+{ host, ... }: {
   nix = {
     settings = {
       experimental-features = [

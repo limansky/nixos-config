@@ -1,5 +1,5 @@
-{pkgs, ...}: {
-  allowUnfreePackages = ["vscode"];
+{ pkgs, ... }: {
+  allowUnfreePackages = [ "vscode" ];
 
   home.packages = with pkgs; [
     vscode

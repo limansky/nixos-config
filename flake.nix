@@ -18,12 +18,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # format nix code
-    alejandra = {
-      url = "github:kamadorueda/alejandra";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # my good old dotfiles using on Gentoo
     dotfiles = {
       url = "github:limansky/dotfiles";
@@ -36,31 +30,32 @@
     };
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    home-manager,
-    alejandra,
-    nixvim,
-    ...
-  } @ inputs: let
-    username = "limansky";
-    system = "x86_64-linux";
-    host = "limansky-nb";
-  in {
-    nixosConfigurations.limansky-nb = nixpkgs.lib.nixosSystem {
-      inherit system;
-      specialArgs = {
-        inherit inputs;
-        inherit host;
-        inherit username;
+  outputs =
+    {
+      self,
+      nixpkgs,
+      home-manager,
+      nixvim,
+      ...
+    }@inputs:
+    let
+      username = "limansky";
+      system = "x86_64-linux";
+      host = "limansky-nb";
+    in
+    {
+      nixosConfigurations.limansky-nb = nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = {
+          inherit inputs;
+          inherit host;
+          inherit username;
+        };
+
+        modules = [
+          ./profiles/intel
+        ];
       };
-
-      modules = [
-        ./profiles/intel
-      ];
+      formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
     };
-
-    formatter.x86_64-linux = inputs.alejandra.packages.x86_64-linux.default;
-  };
 }

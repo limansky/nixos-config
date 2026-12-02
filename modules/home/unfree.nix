@@ -1,8 +1,8 @@
-{lib, ...}: {
+{ lib, ... }: {
   options.allowUnfreePackages = lib.mkOption {
-    default = [];
+    default = [ ];
     type = with lib.types; listOf str;
     description = "List of unfree packages allowed to be installed, set from home modules";
-    example = ["zoom"];
+    example = [ "zoom" ];
   };
 }

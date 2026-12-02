@@ -1,4 +1,4 @@
-{...}: {
+{ ... }: {
   imports = [
     ./tools.nix
     ./scala.nix

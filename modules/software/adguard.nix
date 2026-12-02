@@ -11,7 +11,10 @@ stdenv.mkDerivation {
     url = "https://github.com/AdguardTeam/AdGuardVPNCLI/releases/download/v1.9.3-nightly.5/adguardvpn-cli-1.9.3-nightly.5-linux-x86_64.tar.gz";
     sha256 = "y3rbDukbe2C6KEelT9bg1YfNcTU9LuXDt7gYWnsb0Qw=";
   };
-  phases = ["unpackPhase" "installPhase"];
+  phases = [
+    "unpackPhase"
+    "installPhase"
+  ];
   nativeBuildInputs = [
     makeWrapper
   ];

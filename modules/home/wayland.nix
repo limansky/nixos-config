@@ -3,88 +3,91 @@
   lib,
   inputs,
   ...
-}: let
+}:
+let
   inherit (lib.generators) mkLuaInline toLua;
-  lua = toLua {};
+  lua = toLua { };
   ipc = "noctalia msg";
   mainMod = "SUPER";
   exec = cmd: "hl.dsp.exec_cmd(${lua cmd})";
-  binds =
-    [
-      {
-        keys = "${mainMod} + RETURN";
-        dsp = exec "wezterm";
-        desc = "Terminal";
-      }
-      {
-        keys = "${mainMod} + r";
-        dsp = exec "${ipc} panel-toggle launcher";
-        desc = "Runner";
-      }
-      {
-        keys = "ALT + Tab";
-        dsp = exec "${ipc} window-switcher hold";
-        desc = "Switch to next window";
-      }
-      {
-        keys = "ALT + SHIFT + Tab";
-        dsp = exec "${ipc} window-switcher hold reverse";
-        desc = "Switch to prev window";
-      }
-      {
-        keys = "${mainMod} + SHIFT + s";
-        dsp = exec "${ipc} screenshot-fullscreen --copy-to-clipboard --no-save-to-file";
-        desc = "Take screenshot";
-      }
-      {
-        keys = "${mainMod} + SHIFT + c";
-        dsp = "hl.dsp.window.close()";
-        desc = "Close active window";
-      }
-      {
-        keys = "${mainMod} + j";
-        dsp = "hl.dsp.window.cycle_next()";
-        desc = "Next window";
-      }
-      {
-        keys = "${mainMod} + k";
-        dsp = "hl.dsp.window.cycle_next({ next = false;})";
-        desc = "Next window";
-      }
-      {
-        keys = "${mainMod} + f";
-        dsp = "hl.dsp.window.fullscreen()";
-        desc = "Fullscreen";
-      }
-      {
-        keys = "${mainMod} + mouse:272";
-        dsp = "hl.dsp.window.drag()";
-        desc = "move";
-      }
-      {
-        keys = "${mainMod} + mouse:273";
-        dsp = "hl.dsp.window.resize()";
-        desc = "move";
-      }
-      {
-        keys = "XF86AudioRaiseVolume";
-        dsp = exec "${ipc} volume-up";
-        desc = "Volume up";
-      }
-      {
-        keys = "XF86AudioLowerVolume";
-        dsp = exec "${ipc} volume-down";
-        desc = "Volume down";
-      }
-      {
-        keys = "XF86AudioMute";
-        dsp = exec "${ipc} volume-mute";
-        desc = "Volume mute";
-      }
-    ]
-    ++ lib.concatMap (i: let
+  binds = [
+    {
+      keys = "${mainMod} + RETURN";
+      dsp = exec "wezterm";
+      desc = "Terminal";
+    }
+    {
+      keys = "${mainMod} + r";
+      dsp = exec "${ipc} panel-toggle launcher";
+      desc = "Runner";
+    }
+    {
+      keys = "ALT + Tab";
+      dsp = exec "${ipc} window-switcher hold";
+      desc = "Switch to next window";
+    }
+    {
+      keys = "ALT + SHIFT + Tab";
+      dsp = exec "${ipc} window-switcher hold reverse";
+      desc = "Switch to prev window";
+    }
+    {
+      keys = "${mainMod} + SHIFT + s";
+      dsp = exec "${ipc} screenshot-fullscreen --copy-to-clipboard --no-save-to-file";
+      desc = "Take screenshot";
+    }
+    {
+      keys = "${mainMod} + SHIFT + c";
+      dsp = "hl.dsp.window.close()";
+      desc = "Close active window";
+    }
+    {
+      keys = "${mainMod} + j";
+      dsp = "hl.dsp.window.cycle_next()";
+      desc = "Next window";
+    }
+    {
+      keys = "${mainMod} + k";
+      dsp = "hl.dsp.window.cycle_next({ next = false;})";
+      desc = "Next window";
+    }
+    {
+      keys = "${mainMod} + f";
+      dsp = "hl.dsp.window.fullscreen()";
+      desc = "Fullscreen";
+    }
+    {
+      keys = "${mainMod} + mouse:272";
+      dsp = "hl.dsp.window.drag()";
+      desc = "move";
+    }
+    {
+      keys = "${mainMod} + mouse:273";
+      dsp = "hl.dsp.window.resize()";
+      desc = "move";
+    }
+    {
+      keys = "XF86AudioRaiseVolume";
+      dsp = exec "${ipc} volume-up";
+      desc = "Volume up";
+    }
+    {
+      keys = "XF86AudioLowerVolume";
+      dsp = exec "${ipc} volume-down";
+      desc = "Volume down";
+    }
+    {
+      keys = "XF86AudioMute";
+      dsp = exec "${ipc} volume-mute";
+      desc = "Volume mute";
+    }
+  ]
+  ++ lib.concatMap (
+    i:
+    let
       key = toString (lib.mod i 10);
-    in [
+    in
+    [
       {
         keys = "${mainMod} + ${key}";
         dsp = "hl.dsp.focus({ workspace = ${toString i} })";
@@ -95,16 +98,18 @@
         dsp = "hl.dsp.window.move({ workspace = ${toString i} })";
         desc = "Move to workspace ${toString i}";
       }
-    ]) (lib.range 1 10);
+    ]
+  ) (lib.range 1 10);
 
-  windowRule = match: effects: effects // {inherit match;};
+  windowRule = match: effects: effects // { inherit match; };
   onEvent = event: cmds: {
     _args = [
       event
       (mkLuaInline "function()\n${lib.concatMapStrings (c: "  hl.exec_cmd(${lua c})\n") cmds}end")
     ];
   };
-in {
+in
+{
   home.packages = with pkgs; [
     xdg-desktop-portal-hyprland
     xdg-desktop-portal-gnome
@@ -127,8 +132,18 @@ in {
     configType = "lua";
     settings = {
       monitor = [
-        { output = "eDP-1"; mode = "prefered"; position = "0x0"; scale = 1.25; }
-        { output = "HDMI-A-1"; mode = "prefered"; position = "auto-right"; scale = 1.5; }
+        {
+          output = "eDP-1";
+          mode = "prefered";
+          position = "0x0";
+          scale = 1.25;
+        }
+        {
+          output = "HDMI-A-1";
+          mode = "prefered";
+          position = "auto-right";
+          scale = 1.5;
+        }
       ];
       config = {
         input = {
@@ -156,27 +171,56 @@ in {
           };
         };
       };
-      bind = map (b: {_args = [b.keys (mkLuaInline b.dsp) {description = b.desc;}];}) binds;
+      bind = map (b: {
+        _args = [
+          b.keys
+          (mkLuaInline b.dsp)
+          { description = b.desc; }
+        ];
+      }) binds;
       on = [
         (onEvent "hyprland.start" [
           "noctalia"
         ])
       ];
       window_rule = [
-        (windowRule {fullscreen = true;} {rounding = 0;})
-        (windowRule { float = false; workspace = "w[tv1]"; } { border_size = 0; })
-        (windowRule { float = false; workspace = "w[tv1]"; } { rounding = 0; })
-        (windowRule { float = false; workspace = "f[1]"; } { border_size = 0; })
-        (windowRule { float = false; workspace = "f[1]"; } { rounding = 0; })
+        (windowRule { fullscreen = true; } { rounding = 0; })
+        (windowRule {
+          float = false;
+          workspace = "w[tv1]";
+        } { border_size = 0; })
+        (windowRule {
+          float = false;
+          workspace = "w[tv1]";
+        } { rounding = 0; })
+        (windowRule {
+          float = false;
+          workspace = "f[1]";
+        } { border_size = 0; })
+        (windowRule {
+          float = false;
+          workspace = "f[1]";
+        } { rounding = 0; })
         (windowRule { title = "^(Картинка в картинке)$"; } { float = true; })
         (windowRule { title = "^(Картинка в картинке)$"; } { pin = true; })
-        (windowRule { class = "^(firefox)$"; } { workspace = 2; } )
+        (windowRule { class = "^(firefox)$"; } { workspace = 2; })
       ];
 
       workspace_rule = [
-        { workspace = "w[tv1]"; gaps_out = 0; gaps_in = 0; }
-        { workspace = "f[1]"; gaps_out = 0; gaps_in = 0; }
-        { workspace = 2; default_name = "web"; }
+        {
+          workspace = "w[tv1]";
+          gaps_out = 0;
+          gaps_in = 0;
+        }
+        {
+          workspace = "f[1]";
+          gaps_out = 0;
+          gaps_in = 0;
+        }
+        {
+          workspace = 2;
+          default_name = "web";
+        }
       ];
     };
   };
@@ -184,6 +228,7 @@ in {
   programs.noctalia = {
     enable = true;
     settings = {
+      shell.launcher.layout = "simple";
       theme = {
         mode = "dark";
         source = "builtin";
@@ -197,7 +242,10 @@ in {
           show_condition = false;
         };
         tray = {
-          hidden = [ "nm-applet" "blueman" ];
+          hidden = [
+            "nm-applet"
+            "blueman"
+          ];
         };
       };
       bar.default = {

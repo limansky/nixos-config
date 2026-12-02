@@ -1,5 +1,5 @@
-{pkgs, ...}: {
-  allowUnfreePackages = ["zoom"];
+{ pkgs, ... }: {
+  allowUnfreePackages = [ "zoom" ];
 
   home.packages = with pkgs; [
     zoom-us

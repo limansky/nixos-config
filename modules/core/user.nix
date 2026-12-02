@@ -3,7 +3,8 @@
   inputs,
   username,
   ...
-}: {
+}:
+{
   programs.fish.enable = true;
 
   users.users.${username} = {
@@ -15,9 +16,9 @@
     shell = pkgs.fish;
   };
 
-  nix.settings.allowed-users = ["${username}"];
+  nix.settings.allowed-users = [ "${username}" ];
 
-  imports = [inputs.home-manager.nixosModules.home-manager];
+  imports = [ inputs.home-manager.nixosModules.home-manager ];
   home-manager = {
     useUserPackages = true;
     useGlobalPkgs = true;
@@ -27,7 +28,7 @@
     users.${username} = {
       imports = [
         inputs.noctalia.homeModules.default
-	inputs.nixvim.homeModules.nixvim
+        inputs.nixvim.homeModules.nixvim
         ./../home
       ];
       home = {

@@ -1,5 +1,5 @@
 {pkgs, ...}: {
-  allowUnfreePackages = ["idea"];
+  allowUnfreePackages = ["intellij-idea"];
 
   home.packages = with pkgs; [
     sbt

@@ -2,6 +2,6 @@
   home.packages = with pkgs; [
     pavucontrol
     dunst
-    gcr # gnome keyring prompter
+    gcr_4 # gnome keyring prompter
   ];
 }

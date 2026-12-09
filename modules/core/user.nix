@@ -1,6 +1,7 @@
 {
   pkgs,
   inputs,
+  host,
   username,
   ...
 }: {
@@ -23,6 +24,7 @@
     useGlobalPkgs = true;
     extraSpecialArgs = {
       inherit (inputs) dotfiles;
+      inherit host;
     };
     users.${username} = {
       imports = [

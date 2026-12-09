@@ -5,6 +5,6 @@
     sbt
     coursier
     maven
-    jetbrains.idea
+    intellij-idea
   ];
 }

@@ -5,6 +5,7 @@
 
     ./treesitter.nix
     ./lsp.nix
+    ./git.nix
   ];
 
   programs.nixvim = {

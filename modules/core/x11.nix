@@ -1,7 +1,9 @@
-{...}: {
+{ host, ... }: let
+  opts = import ../../hosts/${host}/options.nix;
+in {
   services = {
     xserver = {
-      enable = true;
+      enable = opts.xorgEnable;
 
       xkb = {
         layout = "us,ru";
@@ -10,7 +12,7 @@
       };
 
       windowManager.xmonad = {
-        enable = true;
+        enable = opts.xorgEnable;
         enableContribAndExtras = true;
       };
     };

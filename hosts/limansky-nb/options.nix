@@ -1,0 +1,4 @@
+{
+  xorgEnable = true;
+  waylandEnable = true;
+}

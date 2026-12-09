@@ -1,6 +1,7 @@
 {
   pkgs,
   inputs,
+  host,
   username,
   ...
 }:
@@ -24,10 +25,11 @@
     useGlobalPkgs = true;
     extraSpecialArgs = {
       inherit (inputs) dotfiles nixvim;
+      inherit host;
     };
     users.${username} = {
       imports = [
-        inputs.noctalia.homeModules.default
+        # inputs.noctalia.homeModules.default
         inputs.nixvim.homeModules.nixvim
         ./../home
       ];

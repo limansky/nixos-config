@@ -1,10 +1,11 @@
-{ ... }: {
+{ lib, host, ... }: let
+  opts = import ../../hosts/${host}/options.nix;
+in {
   imports = [
     ./cli.nix
     ./term.nix
     ./git.nix
     ./tools.nix
-    ./xmonad.nix
     ./wayland.nix
     ./messaging.nix
     ./unfree.nix
@@ -16,5 +17,7 @@
     ./devel
 
     ./nixvim
-  ];
+  ] ++ lib.optional opts.xorgEnable ./xmonad.nix
+    ++ lib.optional opts.waylandEnable ./wayland.nix
+  ;
 }

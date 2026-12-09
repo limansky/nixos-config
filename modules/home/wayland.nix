@@ -108,6 +108,7 @@ in {
   home.packages = with pkgs; [
     xdg-desktop-portal-hyprland
     xdg-desktop-portal-gnome
+    wl-clipboard
   ];
 
   wayland.windowManager.hyprland = {
